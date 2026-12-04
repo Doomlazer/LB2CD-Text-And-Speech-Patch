@@ -109,6 +109,16 @@
 		(genericBookshelf init:)
 		(book init: approachVerbs: 4 1 8 setOnMeCheck: 1 64)
 		(bigPainting init:)
+		; RESTORATION: Bring back genericStars and its messages (1/2).
+		;
+		; This CD version of the game misses the genericStars instance the
+		; floppy version has.
+		;
+		; We've modified the control layer of room 560's Pic, changing the stars'
+		; colors to navy. Here we initialize the missing genericStars instance
+		; and use the ctlNAVY control color ($0002).
+		(genericStars init: setOnMeCheck: 1 2) ; added
+		; END OF RESTORATION (see also the genericStars instance below)
 		(skylightBase init: setOnMeCheck: 1 16)
 		(skylightSupport init: setOnMeCheck: 1 64)
 		(nightSky init: setOnMeCheck: 1 32)
@@ -217,6 +227,46 @@
 		(super createPoly: 0 142 23 136 31 147 0 153)
 	)
 )
+
+; RESTORATION: Bring back genericStars and its messages (2/2).
+;
+; This game's resources contain messages for nouns 24 to 30 of room 560,
+; and Laura's speech lines for them, but they're unused. The floppy
+; version of the game uses these nouns in a genericStars feature, and
+; clicking on 7 stars in Carrigton's office with the LOOK verb displays
+; messages that describe each star. The CD version lacks genericStars.
+; Here, using LOOK on the stars shows other objects' messages instead,
+; like the desk or chair. The reason is that in room 560's Pic, the stars
+; share the same control colors other features use.
+;
+; To restore the stars, we first modify the Pic's control layer,
+; changing their color to the unused ctlNAVY ($0002). We then add code
+; to rm560:init to initialize genericStars and make it use the navy
+; color. Lastly, we create here the genericStars feature and override
+; its onMe method to use a different noun for each one of the 7 stars,
+; depending on the mouse coordinates. Our approach is similar to the one
+; Sierra used for genericMask and genericBookshelf.
+(instance genericStars of Feature ; new Feature
+	(properties
+		x 161
+		y 36
+	)
+	
+	(method (onMe param1)
+		(if (super onMe: param1)
+			(cond
+				((and (<= 154 gX 158) (<= gY 35)) (= noun 24))
+				((>= gY 39) (= noun 25))
+				((>= gX 201) (= noun 30))
+				((>= gX 195) (= noun 29))
+				((>= gX 179) (= noun 28))
+				((>= gX 141) (= noun 26))
+				(else (= noun 27))
+			)
+		)
+	)
+)
+; END OF RESTORATION (see also rm560:init)
 
 (instance secretDoor of Prop
 	(properties
