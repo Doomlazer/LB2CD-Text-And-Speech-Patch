@@ -21,7 +21,7 @@
 )
 
 (local
-	local0 ; unused after the closing safe/painting bugfix, kept to not need a heap patch
+;;;	local0 ; unused after the closing safe/painting bugfix
 	local1
 	local2
 )
@@ -1010,10 +1010,10 @@
 	)
 )
 
-(instance sDumpSafe of Script ; unused after the closing safe/painting bugfix, kept to not need a heap patch
-	(properties)
-	
-	(method (changeState newState)
+;;;(instance sDumpSafe of Script ; unused after the closing safe/painting bugfix
+;;;	(properties)
+;;;	
+;;;	(method (changeState newState)
 ;;;		(switch (= state newState)
 ;;;			(0
 ;;;				(if
@@ -1056,8 +1056,8 @@
 ;;;				(self dispose:)
 ;;;			)
 ;;;		)
-	)
-)
+;;;	)
+;;;)
 
 (instance sEnterTunnel of Script
 	(properties)
